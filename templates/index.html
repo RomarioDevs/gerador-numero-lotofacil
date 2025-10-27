@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotofácil Inteligente (Gerador Python)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Cor de fundo para o cabeçalho, simulando a cor da Lotofácil */
+        .header-lotofacil {
+            background-color: #28a745; /* Verde Lotofácil */
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        /* Estilo para os números gerados */
+        .numero-lotofacil {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #28a745; 
+            color: white;
+            text-align: center;
+            line-height: 45px;
+            font-weight: bold;
+            margin: 5px;
+            font-size: 1.4em;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15); /* Sombra para destaque */
+        }
+        /* Estilo para o botão de geração */
+        .btn-success-custom {
+            background-color: #28a745;
+            border-color: #28a745;
+            transition: background-color 0.3s;
+        }
+        .btn-success-custom:hover {
+            background-color: #1e7e34;
+            border-color: #1c7430;
+        }
+        /* Card de Dicas */
+        .card-dicas {
+            border: 1px solid #28a745;
+            border-left: 5px solid #28a745;
+        }
+        .resultado-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-light">
+    
+    <header class="header-lotofacil shadow-sm">
+        <div class="container">
+            <h1 class="text-center mb-0">Gerador de Apostas Lotofácil Inteligente</h1>
+        </div>
+    </header>
+
+    <div class="container mt-4">
+        
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 col-md-10 text-center">
+                <p class="lead text-muted">Use o histórico de suas apostas salvas para gerar novos jogos otimizados com base em estatísticas e regras de ouro (Sequências, Ímpares/Pares, Primos).</p>
+                
+                <form method="POST" class="d-grid gap-2 col-md-8 mx-auto">
+                    <button type="submit" class="btn btn-success-custom btn-lg shadow">
+                        Gerar e Salvar Aposta Inteligente
+                    </button>
+                </form>
+                
+                <a href="{{ url_for('historico') }}" class="btn btn-outline-secondary mt-3">
+                    Ver Histórico de Apostas Salvas
+                </a>
+            </div>
+        </div>
+
+        {% if aposta %}
+        <div class="card resultado-box border-success shadow">
+            <div class="card-body">
+                <h4 class="card-title text-success text-center">✅ Aposta Gerada e Salva com Sucesso!</h4>
+                <div class="text-center my-4">
+                    {% for num in aposta %}
+                        <span class="numero-lotofacil">{{ num }}</span>
+                    {% endfor %}
+                </div>
+                <p class="text-center text-muted small">
+                    **Regras Aplicadas:** Sequência Máxima (5), Salto Máximo (6), Ímpares/Pares e Primos balanceados.
+                </p>
+            </div>
+        </div>
+        {% elif aposta is not none %}
+        <div class="alert alert-warning text-center shadow" role="alert">
+            {{ aposta }}
+        </div>
+        {% endif %}
+
+        
+        <h3 class="mt-5 text-center text-secondary">Estatísticas e Dicas do Histórico</h3>
+        
+        <div class="card card-dicas shadow-sm mt-3">
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    {% for dica in dicas %}
+                        <li class="list-group-item">
+                           {{ dica | safe }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
